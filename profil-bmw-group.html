@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171313">
+  <meta name="description" content="Pilih menu unggulan Sate Gule BMW, Kukusan BMW, dan Sayur Segar BMW.">
+  <title>Pesan Menu — BMW Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #17843a;
+      --green-dark: #12652d;
+      --green-soft: #eaf3eb;
+      --red: #e51c23;
+      --red-dark: #b51219;
+      --red-soft: #ffe8e8;
+      --gold: #ffd52e;
+      --ink: #211b19;
+      --muted: #77716d;
+      --paper: #f7f8f5;
+      --white: #fff;
+      --line: #e9e3df;
+      --sans: "DM Sans", system-ui, sans-serif;
+      --serif: "Playfair Display", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 18px; }
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(247,248,245,.86), rgba(247,248,245,.86)),
+        url("https://images.unsplash.com/photo-1681353523150-519703647be2?auto=format&fit=crop&w=1800&q=85");
+      background-size: cover;
+      background-position: center, center 38%;
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; width: 100%; object-fit: cover; }
+    a { color: inherit; }
+    button { font: inherit; }
+    .shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+    .site-header { border-bottom: 1px solid var(--line); background: var(--white); }
+    .header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(25,35,29,.28);
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .brand-copy { display: grid; gap: 2px; }
+    .brand-name { font-size: 13px; font-weight: 800; letter-spacing: .14em; }
+    .brand-caption { color: var(--muted); font-size: 9px; letter-spacing: .04em; }
+    .terno-mark { display: inline-flex; align-items: center; gap: 8px; color: var(--green-dark); font-size: 10px; font-weight: 700; }
+    .terno-mark::before { width: 8px; height: 8px; border-radius: 50%; background: var(--green); content: ""; }
+
+    .hero { padding: 38px 0 20px; text-align: center; }
+    .business-section.shell {
+      --section-accent: #e51c23;
+      --section-accent-dark: #b51219;
+      --section-accent-soft: #ffe8e8;
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+      margin-top: 0;
+      padding: 0 clamp(18px, 4vw, 42px) 25px;
+      overflow: hidden;
+      border-radius: 0;
+      background:
+        radial-gradient(ellipse at 92% 8%, rgba(229,28,35,.76), transparent 36%),
+        linear-gradient(128deg, #171313 0%, #241515 57%, #8e1018 100%);
+      box-shadow: 0 18px 38px rgba(34, 15, 15, .2);
+    }
+    .business-section[data-business="kukusan"] {
+      --section-accent: #f0c928;
+      --section-accent-dark: #c19b08;
+      --section-accent-soft: #fff3bd;
+      background:
+        radial-gradient(ellipse at 92% 8%, rgba(240,201,40,.72), transparent 36%),
+        linear-gradient(128deg, #171711 0%, #242115 57%, #806b13 100%);
+    }
+    .business-section[data-business="sayur-segar"] {
+      --section-accent: #258b4a;
+      --section-accent-dark: #176637;
+      --section-accent-soft: #dff3e5;
+      background:
+        radial-gradient(ellipse at 92% 8%, rgba(37,139,74,.72), transparent 36%),
+        linear-gradient(128deg, #111914 0%, #14251b 57%, #1c6537 100%);
+    }
+    .hero {
+      padding: 38px 0 25px;
+      color: var(--white);
+      text-align: center;
+    }
+    .hero .eyebrow { color: var(--gold); }
+    .hero .eyebrow::before { content: none; }
+    .hero-copy { padding: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 20px; height: 2px; border-radius: 2px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      max-width: none;
+      margin: 12px 0 9px;
+      font-family: var(--serif);
+      font-size: clamp(39px, 5.2vw, 61px);
+      font-weight: 600;
+      letter-spacing: -.045em;
+      line-height: 1.02;
+    }
+    .hero h1 em { color: var(--gold); font-weight: 600; }
+    .hero-copy p { max-width: 390px; margin: 0 auto; color: rgba(255,255,255,.78); font-size: 13px; line-height: 1.7; }
+
+    .choose-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin: 13px 0 11px; }
+    .choose-heading h2 { margin: 0; color: var(--white); font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+    .choose-heading p { margin: 0; color: rgba(255,255,255,.7); font-size: 10px; }
+    .business-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .business-tab {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      overflow: hidden;
+      padding: 0 0 13px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 7px 18px rgba(25,35,29,.08);
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .business-tab:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(25,35,29,.14);
+    }
+    .business-tab img {
+      width: 100%;
+      height: clamp(140px, 16vw, 190px);
+      height: auto;
+      aspect-ratio: 16 / 10;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      transition: transform .25s;
+    }
+    .business-tab:hover img { transform: scale(1.03); }
+    .business-tab[aria-selected="true"] img {
+      border: 0;
+      box-shadow: none;
+    }
+    .business-tab[aria-selected="true"] {
+      border-color: var(--section-accent);
+      box-shadow: 0 0 0 3px var(--section-accent-soft), 0 10px 22px rgba(25,35,29,.18);
+    }
+    .business-tab span {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .business-tab:focus-visible, .all-menu-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .menu-section { padding: 0; }
+    .menu-section:not([hidden]) { animation: menu-appear .45s cubic-bezier(.2,.75,.25,1) both; }
+    @keyframes menu-appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .business-panel { padding: 0 0 40px; }
+    .business-panel[hidden] { display: none; }
+    .business-panel:not([hidden]) { animation: menu-appear .4s cubic-bezier(.2,.75,.25,1) both; }
+    .panel-heading {
+      display: flex;
+      justify-content: flex-end;
+      gap: 20px;
+      margin-top: 16px;
+      animation: menu-card-appear .4s cubic-bezier(.2,.75,.25,1) .25s both;
+    }
+    .panel-kicker { display: block; margin-bottom: 5px; color: var(--red-dark); font-size: 9px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .panel-heading h2 { margin: 0; font-family: var(--serif); font-size: clamp(25px, 3.5vw, 35px); font-weight: 600; letter-spacing: -.035em; }
+    .all-menu-link {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      flex: 0 0 auto;
+      padding: 0 15px;
+      border-radius: 10px;
+      background: var(--section-accent);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .18s, transform .18s;
+    }
+    .all-menu-link:hover { transform: translateY(-1px); background: var(--section-accent-dark); }
+    .arrow { width: 16px; height: 16px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .menu-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      text-align: center;
+      animation: menu-card-appear .4s cubic-bezier(.2,.75,.25,1) both;
+    }
+    .menu-item-link { color: inherit; text-decoration: none; }
+    .menu-item-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 10px; }
+    .menu-card:nth-child(2) { animation-delay: .12s; }
+    .menu-card:nth-child(3) { animation-delay: .24s; }
+    @keyframes menu-card-appear {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .menu-card:hover .menu-photo-wrap { transform: translateY(-3px); box-shadow: 0 13px 28px rgba(25,35,29,.16); }
+    .menu-photo-wrap {
+      width: clamp(100px, 13vw, 148px);
+      aspect-ratio: 1;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid var(--white);
+      border-radius: 50%;
+      background: var(--red-soft);
+      box-shadow: 0 7px 20px rgba(25,35,29,.12);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .menu-photo { height: 100%; border-radius: 50%; object-fit: cover; transition: transform .35s; }
+    .menu-card:hover .menu-photo { transform: scale(1.04); }
+    .menu-photo-wrap::after { content: none; }
+    .menu-card h3 { max-width: 100%; margin: 0; padding: 0 5px; color: var(--white); font-size: 13px; font-weight: 800; line-height: 1.35; }
+    .jgl-status { margin: 8px 0 0; color: var(--gold); font-size: 10px; font-weight: 600; }
+    .jgl-status:empty { display: none; }
+
+    .about-section { padding: 25px 0 76px; }
+    .about-card {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      overflow: hidden;
+      border-radius: 21px;
+      background: linear-gradient(125deg, #a8131a 0%, #231516 72%);
+      color: white;
+      box-shadow: 0 18px 38px rgba(45,18,18,.18);
+    }
+    .about-copy { align-self: center; padding: clamp(28px, 5vw, 57px); }
+    .about-copy .eyebrow { color: var(--gold); }
+    .about-copy .eyebrow::before { content: none; }
+    .about-copy h2 {
+      margin: 14px 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 45px);
+      font-weight: 600;
+      letter-spacing: -.04em;
+      line-height: 1.08;
+    }
+    .about-copy p { max-width: 440px; margin: 0; color: rgba(255,255,255,.76); font-size: 12px; line-height: 1.8; }
+    .about-values { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .about-values span { padding: 7px 10px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; color: #fff; font-size: 9px; font-weight: 700; }
+    .about-image { min-height: 300px; position: relative; }
+    .about-image img { position: absolute; inset: 0; height: 100%; }
+    .about-image::after { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(32,12,13,.4), transparent 60%); content: ""; }
+    .about-image-label {
+      position: absolute;
+      z-index: 1;
+      right: 16px;
+      bottom: 16px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: linear-gradient(125deg, var(--red) 0%, var(--red-dark) 100%);
+      color: white;
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .site-footer { padding: 17px 0; border-top: 1px solid var(--green-dark); background: linear-gradient(125deg, #17843a 0%, #171313 100%); color: #fff; font-size: 9px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 12px; }
+    .site-footer strong { color: var(--white); letter-spacing: .12em; }
+
+    @media (max-width: 720px) {
+      body { background-attachment: scroll; }
+      .shell { width: min(100% - 32px, 560px); }
+      .header-inner { min-height: 62px; }
+      .business-section.shell { padding: 0 16px 16px; }
+      .hero { padding: 25px 0 16px; }
+      .hero h1 { margin: 8px 0 7px; font-size: clamp(34px, 9vw, 45px); }
+      .hero-copy p { font-size: 11px; }
+      .choose-heading { align-items: start; flex-direction: column; gap: 4px; margin: 13px 0 9px; }
+      .choose-heading h2 { font-size: 13px; }
+      .business-tabs { gap: 7px; }
+      .business-tab { gap: 7px; padding: 0 0 9px; border-radius: 12px; }
+      .business-tab img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+      .business-tab span { padding: 0 5px; font-size: clamp(8px, 2.5vw, 10px); line-height: 1.15; }
+      .business-panel { padding: 0 0 29px; }
+      .panel-heading { align-items: start; flex-direction: column; gap: 11px; margin-top: 13px; }
+      .all-menu-link { width: 100%; min-height: 41px; justify-content: space-between; }
+      .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .menu-card { min-height: 0; gap: 8px; }
+      .menu-photo-wrap { width: min(100%, 104px); height: auto; }
+      .menu-card h3 { padding: 0 2px; font-size: 10px; }
+      .about-section { padding: 16px 0 48px; }
+      .about-card { grid-template-columns: 1fr; border-radius: 17px; }
+      .about-copy { padding: 24px 21px; }
+      .about-copy h2 { margin: 10px 0; font-size: 33px; }
+      .about-copy p { font-size: 11px; }
+      .about-image { min-height: 0; height: 175px; }
+      .about-image::after { background: linear-gradient(0deg, rgba(32,12,13,.38), transparent 60%); }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (max-width: 360px) {
+      .shell { width: calc(100% - 24px); }
+      .business-tabs { gap: 5px; }
+      .business-tab span { font-size: 8px; }
+      .menu-photo-wrap { width: min(100%, 88px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-delay: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#beranda" aria-label="BMW Group">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798621660/BMW_xybu7q.png" alt="">
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">BMW GROUP</span>
+          <span class="brand-caption">Sate Gule - Kukusan - Sayur Segar</span>
+        </span>
+      </a>
+      <span class="terno-mark">Mitra Aplikasi Terno</span>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="business-section shell" aria-label="Pilihan usaha dan menu BMW">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Selamat datang di BMW Group</span>
+          <h1>Mau pesan apa di <em>BMW?</em></h1>
+          <p>Pilih salah satu untuk melihat menu unggulannya.</p>
+        </div>
+
+        <div class="choose-heading">
+          <h2>Mau pesan apa di BMW Group?</h2>
+          <p>Pilih sesuai keinginanmu.</p>
+        </div>
+        <div class="business-tabs" role="tablist" aria-label="Pilih usaha BMW">
+          <button class="business-tab" id="tab-sate-gule" type="button" role="tab" aria-selected="false" aria-controls="panel-sate-gule" data-business="sate-gule" tabindex="-1">
+            <img src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798626845/Sate_Gule_2_qbbf98.png" alt="Sate Gule BMW" loading="lazy">
+            <span>Sate Gule BMW</span>
+          </button>
+          <button class="business-tab" id="tab-kukusan" type="button" role="tab" aria-selected="false" aria-controls="panel-kukusan" data-business="kukusan" tabindex="-1">
+            <img src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798626750/Sate_Gule_wkwaw3.png" alt="Kukusan BMW" loading="lazy">
+            <span>Kukusan BMW</span>
+          </button>
+          <button class="business-tab" id="tab-sayur-segar" type="button" role="tab" aria-selected="false" aria-controls="panel-sayur-segar" data-business="sayur-segar" tabindex="-1">
+            <img src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798626750/Sate_Gule_1_vvpwxy.png" alt="Sayur Segar BMW" loading="lazy">
+            <span>Sayur Segar BMW</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="menu-section" aria-label="Menu unggulan" hidden>
+      <section class="business-panel" id="panel-sate-gule" role="tabpanel" aria-labelledby="tab-sate-gule" hidden>
+        <div class="menu-grid">
+          <a class="menu-card menu-item-link" href="action://p/6895b206be525">
+            <div class="menu-photo-wrap"><img class="menu-photo" src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798627827/4_it0jar.png" alt="" loading="lazy"></div>
+            <h3>Sate Kambing 5 Tusuk</h3>
+          </a>
+          <a class="menu-card menu-item-link" href="action://p/6895b29348196">
+            <div class="menu-photo-wrap"><img class="menu-photo" src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798627827/5_svi95u.png" alt="" loading="lazy"></div>
+            <h3>Gule</h3>
+          </a>
+          <a class="menu-card menu-item-link" href="action://p/6895b575d4870">
+            <div class="menu-photo-wrap"><img class="menu-photo" src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798627827/6_oya4lx.png" alt="" loading="lazy"></div>
+            <h3>Tengkleng</h3>
+          </a>
+        </div>
+        <div class="panel-heading">
+          <a class="all-menu-link" href="action://p/687b5af546c34" data-jgl-link="sate-gule">Lihat semua menu di Sate Gule BMW
+            <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="business-panel" id="panel-kukusan" role="tabpanel" aria-labelledby="tab-kukusan" hidden>
+        <div class="menu-grid">
+          <a class="menu-card menu-item-link" href="action://p/6b31c84b5fb94">
+            <div class="menu-photo-wrap"><img class="menu-photo" src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798627828/7_ycx1tn.png" alt="" loading="lazy"></div>
+            <h3>Singkong</h3>
+          </a>
+          <a class="menu-card menu-item-link" href="action://p/6b30b269d2b2c">
+            <div class="menu-photo-wrap"><img class="menu-photo" src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798627828/9_bvqhro.png" alt="" loading="lazy"></div>
+            <h3>Ubi Ungu</h3>
+          </a>
+          <a class="menu-card menu-item-link" href="action://p/6b30b8df1b204">
+            <div class="menu-photo-wrap"><img class="menu-photo" src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798627828/8_vgho3m.png" alt="" loading="lazy"></div>
+            <h3>Kentang Kukus</h3>
+          </a>
+        </div>
+        <div class="panel-heading">
+          <a class="all-menu-link" href="action://p/6b30b16c5ce50" data-jgl-link="kukusan">Lihat semua menu di Kukusan BMW
+            <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="business-panel" id="panel-sayur-segar" role="tabpanel" aria-labelledby="tab-sayur-segar" hidden>
+        <div class="menu-grid">
+          <a class="menu-card menu-item-link" href="action://p/6a282ff421d79">
+            <div class="menu-photo-wrap"><img class="menu-photo" src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798627829/10_rofsqw.png" alt="" loading="lazy"></div>
+            <h3>Sop dan bumbu</h3>
+          </a>
+          <a class="menu-card menu-item-link" href="action://p/6a282fa1466e3">
+            <div class="menu-photo-wrap"><img class="menu-photo" src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798627830/11_yfvo9e.png" alt="" loading="lazy"></div>
+            <h3>Kubis - sawi putih</h3>
+          </a>
+          <a class="menu-card menu-item-link" href="action://p/69437bbd81039">
+            <div class="menu-photo-wrap"><img class="menu-photo" src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798627831/12_cgzquz.png" alt="" loading="lazy"></div>
+            <h3>Jamur enoki</h3>
+          </a>
+        </div>
+        <div class="panel-heading">
+          <a class="all-menu-link" href="action://p/6933f27deed08" data-jgl-link="sayur-segar">Lihat semua menu di Sayur Segar BMW
+            <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </section>
+      <p class="jgl-status" id="jglStatus" role="status" aria-live="polite"></p>
+    </section>
+    </section>
+
+    <section class="about-section shell" aria-labelledby="about-title">
+      <div class="about-card">
+        <div class="about-copy">
+          <span class="eyebrow">Cerita kami</span>
+          <h2 id="about-title">Bersama, rasa jadi lebih berarti.</h2>
+          <p>BMW Group memiliki tiga pilihan kuliner: <strong>Sate Gule BMW, Kukusan BMW, dan Sayur Segar BMW</strong>. Masing-masing punya sajian khas untuk menemani waktu makanmu.</p>
+          <div class="about-values" aria-label="Nilai BMW Group">
+            <span>Sate Gule BMW</span><span>Kukusan BMW</span><span>Sayur Segar BMW</span>
+          </div>
+        </div>
+        <div class="about-image">
+          <img src="https://res.cloudinary.com/dnktapuhg/image/upload/v1798641448/WhatsApp_Image_2026-12-30_at_21.36.07_zhu11z.jpg" alt="Hidangan tersaji untuk dinikmati bersama" loading="lazy">
+          <span class="about-image-label">BMW GROUP</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <strong>BMW GROUP</strong>
+      <span>Mitra Aplikasi Terno</span>
+    </div>
+  </footer>
+
+  <script>
+    const businessTabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const businessPanels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+    const businessSection = document.querySelector(".business-section");
+    const menuSection = document.querySelector(".menu-section");
+    const jglStatus = document.getElementById("jglStatus");
+
+    function selectBusiness(businessId) {
+      businessSection.dataset.business = businessId;
+      menuSection.hidden = false;
+      businessTabs.forEach((tab) => {
+        const selected = tab.dataset.business === businessId;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+
+      businessPanels.forEach((panel) => {
+        panel.hidden = panel.id !== `panel-${businessId}`;
+      });
+      jglStatus.textContent = "";
+    }
+
+    businessTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectBusiness(tab.dataset.business));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const step = event.key === "ArrowRight" ? 1 : -1;
+        const next = (index + step + businessTabs.length) % businessTabs.length;
+        businessTabs[next].focus();
+        selectBusiness(businessTabs[next].dataset.business);
+      });
+    });
+
+    document.querySelectorAll("[data-jgl-link]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (link.getAttribute("href") !== "#") return;
+        event.preventDefault();
+        const business = link.textContent.replace("Lihat semua menu di", "").replace("↗", "").trim();
+        jglStatus.textContent = `Tautan JGL untuk ${business} belum diisi.`;
+      });
+    });
+  </script>
+</body>
+</html>
